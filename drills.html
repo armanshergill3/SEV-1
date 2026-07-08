@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEV-1 DRILLS — DevOps Practice Gym</title>
+<link rel="stylesheet" href="css/game.css" />
+<style>
+  #drill-list-pane { border-right: 1px solid var(--line); background: var(--bg2); display: flex; flex-direction: column; min-height: 0; }
+  #drill-filter { margin: 10px 12px 6px; padding: 7px 10px; background: var(--bg3); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 11.5px; outline: none; }
+  #drill-filter:focus { border-color: var(--cyan); }
+  #drill-list { flex: 1; overflow-y: auto; padding: 4px 12px 12px; scrollbar-width: thin; }
+  .drill-dom { font-size: 9px; letter-spacing: 2.5px; color: var(--cyan); margin: 12px 0 4px; }
+  .drill-row { padding: 7px 9px; border: 1px solid var(--line); margin-bottom: 5px; cursor: pointer; }
+  .drill-row:hover { border-color: var(--cyan); }
+  .drill-row .dr-t { font-size: 11.5px; color: var(--text); }
+  .drill-row .dr-m { font-size: 9px; color: var(--faint); letter-spacing: 1px; margin-top: 3px; display: flex; gap: 8px; }
+  .drill-row .dr-best { color: var(--green); }
+  .dr-diff1 { color: var(--green); } .dr-diff2 { color: var(--amber); } .dr-diff3 { color: var(--red); }
+  #drill-reco { padding: 6px 12px; font-size: 10px; color: var(--amber); letter-spacing: .5px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-sev" style="color:var(--cyan);text-shadow:0 0 12px rgba(56,189,248,.5)">DRILLS</span>
+    <span class="brand-sub">SEV-1 PRACTICE GYM — 30 TEMPLATES × ∞ SEEDS</span>
+  </div>
+  <div id="incident-banner" class="hidden">
+    <span class="sev-dot" style="background:var(--cyan)"></span>
+    <span id="incident-title">DRILL</span>
+    <span id="incident-clock">00:00</span>
+  </div>
+  <div class="meters">
+    <div class="meter"><span class="m-label">DAILY STREAK</span><span class="m-val warn" id="m-streak">0</span></div>
+    <div class="meter"><span class="m-label">DRILLS CLEARED</span><span class="m-val" id="m-cleared">0</span></div>
+  </div>
+  <button id="btn-daily" title="same seed for everyone today">☀ DAILY</button>
+  <a id="btn-back" href="index.html" style="background:none;border:1px solid var(--line2);color:var(--dim);font:inherit;font-size:10px;letter-spacing:2px;padding:7px 12px;text-decoration:none">← CAMPAIGN</a>
+</header>
+
+<main id="game">
+  <section id="drill-list-pane">
+    <div class="pane-head"><span>SCENARIOS</span><span class="pane-sub" id="drill-count"></span></div>
+    <div id="drill-reco" class="hidden"></div>
+    <input id="drill-filter" placeholder="filter: domain, command (dig, kubectl…), title" spellcheck="false" />
+    <div id="drill-list"></div>
+  </section>
+
+  <section id="pane-term">
+    <div class="pane-head term-head">
+      <span id="term-host">pick a drill →</span>
+      <span class="pane-sub">`tldr &lt;cmd&gt;` for examples · `hint` if stuck</span>
+      <button id="btn-manual" title="searchable command reference">⌘ MANUAL</button>
+    </div>
+    <div id="term-scroll"><div id="term-out"></div>
+      <div id="term-line">
+        <span id="term-prompt">$</span>
+        <input id="term-input" autocomplete="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-ops">
+    <div class="ops-block">
+      <div class="pane-head"><span>OBJECTIVES</span><span class="pane-sub" id="level-tag">—</span></div>
+      <ul id="objectives"></ul>
+    </div>
+    <div class="ops-block">
+      <div class="pane-head"><span>STATE</span><span class="pane-sub" id="site-status"></span></div>
+      <div id="infra-map"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal-root" class="hidden"><div id="modal-box"></div></div>
+
+<div id="manual-root" class="hidden">
+  <div id="manual-box">
+    <div class="pane-head"><span>FIELD MANUAL</span><span class="pane-sub">click a line → inserts into terminal</span></div>
+    <input id="manual-search" placeholder="search commands…" spellcheck="false" />
+    <div id="manual-list"></div>
+    <div class="editor-bar"><button id="manual-close">CLOSE (Esc)</button></div>
+  </div>
+</div>
+
+<div id="editor-root" class="hidden">
+  <div id="editor-box">
+    <div class="pane-head"><span id="editor-title">nano</span><span class="pane-sub">Ctrl+S save · Esc cancel</span></div>
+    <textarea id="editor-text" spellcheck="false"></textarea>
+    <div class="editor-bar">
+      <button id="editor-save">SAVE (Ctrl+S)</button>
+      <button id="editor-cancel">CANCEL (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/drills.js"></script>
+</body>
+</html>

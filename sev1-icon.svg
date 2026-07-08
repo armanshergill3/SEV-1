@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e141b"/>
+      <stop offset="1" stop-color="#070b10"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="40" fill="url(#bg)" stroke="#1e2a38" stroke-width="3"/>
+  <rect x="8" y="8" width="240" height="240" rx="40" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.5"/>
+  <!-- pager alert triangle -->
+  <path d="M128 56 L176 138 L80 138 Z" fill="none" stroke="#f87171" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="123" y="86" width="10" height="30" rx="5" fill="#f87171"/>
+  <circle cx="128" cy="126" r="6" fill="#f87171"/>
+  <!-- terminal prompt + label -->
+  <text x="128" y="196" font-family="monospace" font-size="44" font-weight="700" letter-spacing="3" fill="#e8f2fb" text-anchor="middle">SEV-1</text>
+  <text x="128" y="222" font-family="monospace" font-size="15" letter-spacing="4" fill="#5d7290" text-anchor="middle">DEVOPS SIM</text>
+</svg>

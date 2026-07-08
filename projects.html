@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEV-1 PROJECTS — Build Tasks</title>
+<link rel="stylesheet" href="css/game.css" />
+<style>
+  #plist-pane { border-right: 1px solid var(--line); background: var(--bg2); display: flex; flex-direction: column; min-height: 0; }
+  #plist { flex: 1; overflow-y: auto; padding: 6px 12px 12px; scrollbar-width: thin; }
+  .pdom { font-size: 9px; letter-spacing: 2.5px; color: var(--cyan); margin: 12px 0 4px; }
+  .prow { padding: 8px 9px; border: 1px solid var(--line); margin-bottom: 6px; cursor: pointer; }
+  .prow:hover { border-color: var(--cyan); }
+  .prow .pt { font-size: 12px; color: var(--text); }
+  .prow .pm { font-size: 9px; color: var(--faint); letter-spacing: 1px; margin-top: 3px; }
+  .pdiff1 { color: var(--green); } .pdiff2 { color: var(--amber); } .pdiff3 { color: var(--red); }
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-sev" style="color:var(--green);text-shadow:0 0 12px rgba(52,211,153,.5)">PROJECTS</span>
+    <span class="brand-sub">SEV-1 BUILD TASKS — YOU INITIATE, THEN HANDLE WHAT BREAKS</span>
+  </div>
+  <div id="incident-banner" class="hidden">
+    <span class="sev-dot" style="background:var(--amber)"></span>
+    <span id="incident-title">TASK</span>
+    <span id="incident-clock">00:00</span>
+  </div>
+  <div class="meters">
+    <div class="meter"><span class="m-label">BUILDS DONE</span><span class="m-val ok" id="m-done">0</span></div>
+  </div>
+  <button id="btn-manual" title="command reference" style="background:none;border:1px solid var(--line2);color:var(--dim);font:inherit;font-size:10px;letter-spacing:2px;padding:7px 12px">⌘ MANUAL</button>
+  <a id="btn-back" href="index.html" style="background:none;border:1px solid var(--line2);color:var(--dim);font:inherit;font-size:10px;letter-spacing:2px;padding:7px 12px;text-decoration:none">← CAMPAIGN</a>
+</header>
+
+<main id="game">
+  <section id="plist-pane">
+    <div class="pane-head"><span>BUILD TASKS</span><span class="pane-sub" id="plist-count"></span></div>
+    <div id="plist"></div>
+  </section>
+
+  <section id="pane-comms" style="border-right:1px solid var(--line)">
+    <div class="pane-head"><span># team</span><span class="pane-sub">build chatter</span></div>
+    <div id="chat-feed"></div>
+    <div id="chat-actions"></div>
+  </section>
+
+  <section id="pane-term" style="grid-column:span 1">
+    <div class="pane-head term-head">
+      <span id="term-host">pick a task →</span>
+      <span class="pane-sub">`ask &lt;q&gt;` Grace · `tldr &lt;cmd&gt;` examples · `hint`</span>
+    </div>
+    <div id="term-scroll"><div id="term-out"></div>
+      <div id="term-line">
+        <span id="term-prompt">$</span>
+        <input id="term-input" autocomplete="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-ops">
+    <div class="ops-block">
+      <div class="pane-head"><span>OBJECTIVES</span><span class="pane-sub" id="level-tag">—</span></div>
+      <ul id="objectives"></ul>
+    </div>
+    <div class="ops-block">
+      <div class="pane-head"><span>STATE</span><span class="pane-sub" id="site-status"></span></div>
+      <div id="infra-map"></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal-root" class="hidden"><div id="modal-box"></div></div>
+<div id="manual-root" class="hidden">
+  <div id="manual-box">
+    <div class="pane-head"><span>FIELD MANUAL</span><span class="pane-sub">click → inserts into terminal</span></div>
+    <input id="manual-search" placeholder="search commands…" spellcheck="false" />
+    <div id="manual-list"></div>
+    <div class="editor-bar"><button id="manual-close">CLOSE (Esc)</button></div>
+  </div>
+</div>
+<div id="editor-root" class="hidden">
+  <div id="editor-box">
+    <div class="pane-head"><span id="editor-title">nano</span><span class="pane-sub">Ctrl+S save · Esc cancel</span></div>
+    <textarea id="editor-text" spellcheck="false"></textarea>
+    <div class="editor-bar">
+      <button id="editor-save">SAVE (Ctrl+S)</button>
+      <button id="editor-cancel">CANCEL (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/projects.js"></script>
+</body>
+</html>

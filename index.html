@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEV-1 — Solo DevOps Survival Sim</title>
+<link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-sev">SEV-1</span>
+    <span class="brand-sub" id="company-tag">shipfa.st · garage stage</span>
+  </div>
+  <div id="incident-banner" class="hidden">
+    <span class="sev-dot"></span>
+    <span id="incident-title">SEV-1 · prod down</span>
+    <span id="incident-clock">00:00</span>
+  </div>
+  <div class="meters">
+    <div class="meter"><span class="m-label">UPTIME</span><span class="m-val" id="m-uptime">100%</span></div>
+    <div class="meter"><span class="m-label">TRUST</span><div class="m-bar"><div id="m-trust" style="width:70%"></div></div></div>
+    <div class="meter"><span class="m-label">BURN</span><span class="m-val warn" id="m-burn">$0/min</span></div>
+    <div class="meter"><span class="m-label">SALARY</span><span class="m-val ok" id="m-salary">$72k</span></div>
+    <div class="meter"><span class="m-label">RANK</span><span class="m-val" id="m-rank">Intern</span></div>
+    <div class="meter"><span class="m-label">XP</span><span class="m-val" id="m-xp">0</span></div>
+  </div>
+  <button id="btn-pause" title="war-room — freeze the clock to think">⏸ WAR ROOM</button>
+  <button id="btn-sound" title="toggle sound">♪ SOUND</button>
+  <button id="btn-mastery" title="your command mastery">◈ MASTERY</button>
+  <button id="btn-study" title="starred levels for study">★ STUDY</button>
+  <a id="btn-drills" href="drills.html" title="practice drills">⚒ DRILLS</a>
+  <a id="btn-projects" href="projects.html" title="build tasks">⚙ PROJECTS</a>
+  <button id="btn-levels" title="level select">≡ LEVELS</button>
+</header>
+
+<!-- ============ MAIN GRID ============ -->
+<main id="game">
+
+  <!-- LEFT: comms -->
+  <section id="pane-comms">
+    <div class="pane-head"><span># incident-room</span><span class="pane-sub" id="online-count">4 online</span></div>
+    <div id="chat-feed"></div>
+    <div id="chat-actions"></div>
+  </section>
+
+  <!-- CENTER: terminal -->
+  <section id="pane-term">
+    <div class="pane-head term-head">
+      <span id="term-host">you@prod-1:~</span>
+      <span class="pane-sub" id="term-hint">`ask &lt;question&gt;` = Grace helps · `tldr &lt;cmd&gt;` = examples</span>
+      <button id="btn-manual" title="searchable command reference">⌘ MANUAL</button>
+    </div>
+    <div id="term-scroll"><div id="term-out"></div>
+      <div id="term-line">
+        <span id="term-prompt">you@prod-1:~$</span>
+        <input id="term-input" autocomplete="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: ops -->
+  <section id="pane-ops">
+    <div class="ops-block">
+      <div class="pane-head"><span>OBJECTIVES</span><span class="pane-sub" id="level-tag">L1</span></div>
+      <ul id="objectives"></ul>
+    </div>
+    <div class="ops-block">
+      <div class="pane-head"><span>INFRA MAP</span><span class="pane-sub" id="site-status">checking…</span></div>
+      <div id="infra-map"></div>
+    </div>
+    <div class="ops-block">
+      <div class="pane-head"><span>MONITORING</span><span class="pane-sub">last 5 min</span></div>
+      <canvas id="mon-canvas" height="120"></canvas>
+      <div id="mon-legend"></div>
+    </div>
+    <div class="ops-block">
+      <div class="pane-head"><span>ALERTS</span><span class="pane-sub" id="alert-count"></span></div>
+      <ul id="alert-list"></ul>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODALS ============ -->
+<div id="modal-root" class="hidden">
+  <div id="modal-box"></div>
+</div>
+
+<div id="warroom-overlay" class="hidden">
+  <div class="wr-badge">⏸ WAR ROOM — clock frozen. Think. Read. Plan.<br><span>click anywhere to resume</span></div>
+</div>
+
+<div id="manual-root" class="hidden">
+  <div id="manual-box">
+    <div class="pane-head"><span>FIELD MANUAL</span><span class="pane-sub">click a line → inserts into terminal (you still run it)</span></div>
+    <input id="manual-search" placeholder="search commands… (e.g. disk, pod, revert)" spellcheck="false" />
+    <div id="manual-list"></div>
+    <div class="editor-bar"><button id="manual-close">CLOSE (Esc)</button></div>
+  </div>
+</div>
+
+<div id="editor-root" class="hidden">
+  <div id="editor-box">
+    <div class="pane-head"><span id="editor-title">nano</span><span class="pane-sub">Ctrl+S save · Esc cancel</span></div>
+    <textarea id="editor-text" spellcheck="false"></textarea>
+    <div class="editor-bar">
+      <button id="editor-save">SAVE (Ctrl+S)</button>
+      <button id="editor-cancel">CANCEL (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<audio id="snd" class="hidden"></audio>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

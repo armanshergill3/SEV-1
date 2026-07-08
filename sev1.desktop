@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SEV-1
+GenericName=DevOps Survival Sim
+Comment=Solo DevOps / cloud engineer survival simulator — garage to IPO
+Exec=python3 /home/kernelghost/Desktop/Fable-trial/sev1/sev1-app.py
+Icon=/home/kernelghost/Desktop/Fable-trial/sev1/sev1-icon.svg
+Terminal=false
+Categories=Game;
+Keywords=devops;sre;terminal;kubernetes;linux;
+StartupWMClass=SEV-1
+StartupNotify=true
